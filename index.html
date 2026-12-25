@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Cloud Basics Quiz — 20 Questions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AWS</div>
+      <div>
+        <h1>AWS &amp; Cloud Fundamentals Quiz</h1>
+        <p>AWS Student Community Day • Beginner Interactive Activity</p>
+      </div>
+    </div>
+    <span class="pill">Easy Level</span>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="screen-start" class="card screen active">
+      <span class="pill pill-sky">20 Multiple-Choice Questions</span>
+      <h2 class="hero-title">Ready to test your AWS basics?</h2>
+      <p class="muted">
+        A beginner-friendly quiz covering core AWS services, cloud basics, security, networking, storage, databases, and pricing. Great for a live AWS Community Day icebreaker or self-practice.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <strong id="totalQCount">20</strong>
+          <span>Questions</span>
+        </div>
+        <div class="info-box">
+          <strong>Easy</strong>
+          <span>Beginner Friendly</span>
+        </div>
+        <div class="info-box">
+          <strong>20s</strong>
+          <span>Per Question (Optional)</span>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="optShuffle" />
+          Shuffle question order
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="optTimer" checked />
+          Enable 20-second timer
+        </label>
+      </div>
+
+      <button class="btn btn-primary" id="btnStart">Start Quiz &rarr;</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="card screen">
+      <div class="quiz-top">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="pill" id="qCounter">Question 1 / 20</span>
+          <span class="pill pill-sky" id="qCategory">Cloud Basics</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <span class="timer" id="timerBadge">20s</span>
+          <span class="muted" style="font-size:13px;">Score: <strong id="liveScore" style="color:var(--text);">0</strong></span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 class="question-text" id="questionText">Loading question…</h2>
+      <div class="options" id="optionsList"></div>
+
+      <div class="explanation" id="explanationBox"></div>
+
+      <div class="quiz-footer">
+        <button class="btn" id="btnQuit">Restart</button>
+        <button class="btn btn-primary" id="btnNext" disabled>Next Question &rarr;</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="card screen">
+      <div style="text-align:center;">
+        <span class="pill pill-sky">Quiz Complete</span>
+        <div class="score-circle">
+          <strong id="finalScore">0/20</strong>
+        </div>
+        <h2 id="resultHeading" style="margin:6px 0;">Nice work!</h2>
+        <p class="muted" id="resultSubtitle" style="margin-top:4px;"></p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;">
+          <button class="btn btn-primary" id="btnPlayAgain">Play Again</button>
+          <button class="btn" id="btnToggleReview">Hide Answer Review</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
